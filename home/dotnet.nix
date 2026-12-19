@@ -13,6 +13,8 @@ in
       DOTNET_ENVIRONMENT = "Development";
     };
 
+    home.sessionSearchVariables.SSL_CERT_DIR = [ "$HOME/.aspnet/dev-certs/trust" ];
+
     # Ferramentas globais (dotnet tool install -g)
     home.sessionPath = [ "$HOME/.dotnet/tools" ];
   };
