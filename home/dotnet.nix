@@ -13,7 +13,11 @@ in
       DOTNET_ENVIRONMENT = "Development";
     };
 
-    home.sessionSearchVariables.SSL_CERT_DIR = [ "$HOME/.aspnet/dev-certs/trust" ];
+    home.sessionSearchVariables.SSL_CERT_DIR = [
+      "$HOME/.aspnet/dev-certs/trust"
+      # Setting SSL_CERT_DIR replaces OpenSSL's default dir, so keep the system store
+      "/etc/ssl/certs"
+    ];
 
     # Ferramentas globais (dotnet tool install -g)
     home.sessionPath = [ "$HOME/.dotnet/tools" ];
